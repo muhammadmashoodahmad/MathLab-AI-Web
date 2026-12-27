@@ -13,3 +13,6 @@
 ## Interface 2.0
 - [x] Every route renders and matrix, statistics and calculator work in jsdom
 - [ ] Visual check on desktop, tablet and phone; contrast and screen reader check
+
+## AI chat view
+Message bubbles and numbered steps. Tested in Chromium with a simulated AI reply (desktop and mobile).

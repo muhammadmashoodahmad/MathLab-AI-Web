@@ -51,3 +51,16 @@ $("theme").onclick=flip;
 $("main").onclick=e=>{const d=e.target.dataset;if(d.k){const a=$("a");a.value=d.k=="C"?"":d.k=="⌫"?a.value.slice(0,-1):a.value+d.k}if(d.ex)$("a").value=d.ex;if("themeToggle" in d)flip()};
 onhashchange=route;route();
 db?.auth.onAuthStateChange((ev,s)=>{user=s?.user||null;$("who").textContent=user?user.email.split("@")[0]:"Sign in";if(ev!="TOKEN_REFRESHED"&&/dashboard|progress|settings|history/.test(location.hash))setTimeout(route)});
+
+// AI assistant chat view
+const fmtAnswer=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split("\n").map(l=>{let m;if(!l.trim()||/^```/.test(l))return"";if(m=l.match(/^#{1,4}\s+(.*)/))return`<h3>${m[1]}</h3>`;if(m=l.match(/^\s*(\d+)[.)]\s+(.*)/))return`<div class="step"><i>${m[1]}</i><div>${m[2]}</div></div>`;if(m=l.match(/^\s*[-*•]\s+(.*)/))return`<div class="step"><i>•</i><div>${m[1]}</div></div>`;if(/^(<b>)?(Final )?Answer\b/i.test(l))return`<p class="answer">${l}</p>`;return`<p>${l}</p>`}).join("");
+function drawChat(wait){const box=$("chat");if(!box)return;box.innerHTML=(chat.length||wait?"":'<div class="msg ai"><b>✦ MathLab AI</b><p>Ask me any maths question. I will explain it step by step.</p></div>')+chat.map(m=>m.role=="user"?`<div class="msg me"><p>${esc(m.text)}</p></div>`:`<div class="msg ai"><b>✦ MathLab AI</b>${fmtAnswer(m.text)}</div>`).join("")+(wait?`<div class="msg me"><p>${esc(wait)}</p></div><div class="msg ai" role="status">Thinking…</div>`:"");box.lastElementChild?.scrollIntoView?.({block:"nearest"})}
+PAGES["AI tutor"]=()=>`<div id="chat" class="chatbox" aria-live="polite"></div><div class="chips">${["Solve x^2 - 5x + 6 = 0","Explain derivatives in easy words","How do I find a matrix inverse?"].map(e=>`<button type="button" data-ex="${e}">${e}</button>`).join("")}</div><textarea id="a" rows="2" placeholder="Type your maths question…"></textarea><label class="attach">Attach a picture (optional)<input id="img" type="file" accept="image/png,image/jpeg,image/webp"></label>${btn("Send ➤","ask")}${btn("New chat","newChat")}<p class="note">AI can make mistakes. Please check important answers.</p>`;
+function newChat(){chat=[];show("");drawChat()}
+ask=async function(){need();const text=$("a").value.trim(),file=$("img").files[0];if(!text&&!file)throw Error("Type a question or add a picture");let image=null;if(file){if(file.size>3e6)throw Error("The picture must be smaller than 3 MB");image=await new Promise(res=>{const f=new FileReader();f.onload=()=>res({mime_type:file.type,data:f.result.split(",")[1]});f.readAsDataURL(file)})}
+const msg={role:"user",text:text||"Solve the problem in this picture."};show("");drawChat(msg.text);
+const{data,error}=await db.functions.invoke("math-ai",{body:{messages:[...chat,msg].slice(-10),image}});
+if(error){drawChat();let d;try{d=(await error.context.json()).error}catch{}throw Error(d||error.message)}
+chat.push(msg,{role:"model",text:data.answer});drawChat();$("a").value="";$("img").value="";await save("AI",msg.text,data.answer)};
+const openPage=open_;open_=function(n){openPage(n);if(n=="AI tutor"){show("");drawChat()}};
+if(location.hash=="#ai-tutor")open_("AI tutor");
