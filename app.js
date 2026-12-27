@@ -20,7 +20,7 @@ if(op=="Prime check")r=a>1&&factors(a).length==2?"Prime":"Not prime";
 else if(op=="Prime factorisation")r=primes(a);
 else if(op=="a mod b"){const d=b();if(!d)throw Error("Cannot divide by zero");r=`${a} mod ${d} = ${((a%d)+Math.abs(d))%Math.abs(d)} (non-negative remainder)`}
 else if(op=="Factors")r=factors(a).join(", ");
-else if(op=="GCD and LCM"){const g=gcd(a,b());r=`GCD: ${g}\nLCM: ${g?Math.abs(a/g*b()):0}`}
+else if(op=="GCD and LCM"){const g=gcd(a,b());r=`GCD: ${g}\nLCM: ${g?String(BigInt(a)/BigInt(g)*BigInt(b())).replace("-",""):0}`}
 else if(op=="Divisibility")r=a%b()==0?"Divisible":`Not divisible, remainder ${a%b()}`;
 else{let x=BigInt(a),e=BigInt(b()),n=BigInt(m()),o=1n%n;if(e<0n)throw Error("The power cannot be negative");x=(x%n+n)%n;while(e){if(e&1n)o=o*x%n;x=x*x%n;e>>=1n}r=`a^b mod m = ${o}`}
 done("Number theory",`${op}: ${a}, ${$("b").value}, ${$("m").value}`,r)}
@@ -32,7 +32,7 @@ if(op=="A + B")r=math.add(A,grid("b"));else if(op=="A − B")r=math.subtract(A,g
 else if(op=="Zero matrix (size of A)")r=math.zeros(A.size());
 else if(op=="Identity (rows of A)")r=math.identity(A.size()[0]);
 else if(op=="Transpose A")r=math.transpose(A);
-else{if(A.size()[0]!=A.size()[1])throw Error("A square matrix is required");if(op=="Determinant A")r=math.det(A);else{if(Math.abs(math.det(A))<1e-10)throw Error("Determinant is 0, so there is no inverse");r=math.inv(A)}}
+else{if(A.size()[0]!=A.size()[1])throw Error("A square matrix is required");if(op=="Determinant A")r=math.det(A);else{r=math.matrix(inverse(A.toArray()))}}
 done("Matrix",`${op}\n${$("a").value}\n${$("b").value}`,r.toArray?r.toArray().map(x=>x.map(fmt).join("   ")).join("\n"):fmt(r))}
 function newQ(){q=GEN[$("t").value](Number($("l").value[0]));q.topic=$("t").value;q.marked=false;q.shown=false;if($("a"))$("a").value="";$("q").textContent=q[0];show("")}
 const score=[0,0];

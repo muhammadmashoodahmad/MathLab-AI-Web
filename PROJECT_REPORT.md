@@ -14,3 +14,6 @@ Fixed: division by zero shown as Infinity/NaN, ln not recognised, empty inputs t
 
 ## Update
 This round added calculus, linear systems, inequalities and AI rate limiting. Not supported: rational, exponential and logarithmic equations, symbolic integration beyond polynomials, password reset.
+
+## Latest round
+Safer matrix inverse, exact large LCM, better system variable detection, integral convergence check, derivative steps, signed statistics chart, saved AI chat with copy button, reproducible tests.
