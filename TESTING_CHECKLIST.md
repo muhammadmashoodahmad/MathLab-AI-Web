@@ -1,0 +1,11 @@
+# Testing checklist
+- [ ] sin(30 deg) = 0.5; sqrt(16)+2^3 = 12
+- [ ] x^2-5x+6=0 gives 3, 2; x^2+1=0 gives complex roots
+- [ ] Statistics of 2 4 4 6: mean 4, median 4, mode 4
+- [ ] GCD/LCM of 12, 18 = 6, 36
+- [ ] Inverse of rows "1 2" and "2 4" shows an error; determinant of "1 2"/"3 4" = -2
+- [ ] Practice: all topics and levels; check, hint, solution
+- [ ] Register, confirm email, log in, log out
+- [ ] AI: question, follow-up, image
+- [ ] History and progress appear; a second account cannot see them
+- [ ] Phone screen and dark mode
