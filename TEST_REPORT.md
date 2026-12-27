@@ -57,5 +57,3 @@
 
 ## Not tested
 Real browser layout, phones, keyboard and screen reader, sign-up and login clicks, history persistence through the UI, AI answers, follow-ups and images.
-
-Database limit test (SQL, rolled back): 25 AI slot requests by one user gave 20 allowed, 5 blocked. PASS
