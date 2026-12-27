@@ -1,24 +1,16 @@
 # MathLab AI 2.0
-Web maths learning app: calculator, algebra, statistics, number theory, matrices, practice, Gemini AI tutor, accounts and private history.
+A web app for learning mathematics: scientific calculator, algebra, statistics, number theory, matrices, practice, a Gemini AI tutor, user accounts and private history.
 
-## Setup (Windows, sab free)
-ZIP par right-click > Extract All.
+**Live site:** https://muhammadmashoodahmad.github.io/MathLab-AI-Web/
 
-**1. Key:** config.js Notepad mein kholein, PASTE_PUBLISHABLE_KEY_HERE ki jagah apni Publishable Key paste karein, Save.
+## Built with
+HTML, CSS, JavaScript, math.js, Supabase (Auth, Postgres with RLS, Edge Functions), Gemini API, GitHub Pages. Developed with AI assistance (see PROJECT_REPORT.md).
 
-**2. Database:** Supabase > SQL Editor > supabase/schema.sql ka sara text paste > Run (sirf ek baar).
+## Setup
+1. Put your Supabase project URL and Publishable Key in config.js.
+2. Run supabase/schema.sql in the Supabase SQL Editor.
+3. Deploy supabase/functions/math-ai and add the GEMINI_API_KEY secret.
+4. Publish the files with GitHub Pages and set the site URL in Supabase Authentication.
 
-**3. AI:**
-- aistudio.google.com par free API key banaein.
-- Supabase > Edge Functions > Secrets: GEMINI_API_KEY = woh key.
-- Edge Functions > Deploy new function > Via editor. Naam `math-ai`, index.ts ka code paste, Deploy.
-- Function settings mein "Verify JWT" OFF karein (function khud login check karta hai).
-
-**4. Hosting:** GitHub par NAYI public repo `MathLab-AI-Web` banaein (C++ repo ko na chherein). Add file > Upload files > folder ke andar ki sari cheezein drag karein > Commit. Settings > Pages > Deploy from a branch > main / root > Save.
-
-**5. Auth:** Supabase > Authentication > URL Configuration: Site URL aur Redirect URL = https://muhammadmashoodahmad.github.io/MathLab-AI-Web/
-
-Supabase ka built-in email sirf aap ki team ke emails par jata hai. Public registration ke liye Authentication > Sign In / Providers > Email mein "Confirm email" OFF karein (is se email verify nahi hoti).
-
-## Free limits
-Gemini free tier ki request limits hain (AI Studio mein dekhein) aur Google free-tier prompts ko products behtar karne ke liye use kar sakta hai; private info na bhejein. Model badalne ke liye secret GEMINI_MODEL set karein. Supabase free project lamba arsa inactive rahe to pause ho sakta hai, aur built-in confirmation emails bohat limited hain.
+## Limits
+Free tiers have usage limits. Do not send private information to the AI tutor.

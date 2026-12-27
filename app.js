@@ -13,51 +13,52 @@ const calc=()=>done("Calculator",$("a").value,fmt(math.evaluate($("a").value)));
 const alg=()=>done("Algebra",$("a").value,solve($("a").value));
 const simp=()=>done("Algebra",$("a").value,"Simplified: "+math.simplify($("a").value));
 const stat=()=>done("Statistics",$("a").value,Object.entries(stats(nums($("a").value))).map(([k,v])=>`${k}: ${typeof v=="number"?fmt(v):v}`).join("\n"));
-function numberTool(){const op=$("op").value,a=int($("a").value),b=()=>int($("b").value),m=()=>{const x=int($("m").value);if(x<1)throw Error("Modulus positive ho");return x};let r;
+function numberTool(){const op=$("op").value,a=int($("a").value),b=()=>int($("b").value),m=()=>{const x=int($("m").value);if(x<1)throw Error("The modulus must be positive");return x};let r;
 if(op=="Prime check")r=a>1&&factors(a).length==2?"Prime":"Not prime";
 else if(op=="Factors")r=factors(a).join(", ");
 else if(op=="GCD and LCM"){const g=gcd(a,b());r=`GCD: ${g}\nLCM: ${g?Math.abs(a/g*b()):0}`}
 else if(op=="Divisibility")r=a%b()==0?"Divisible":`Not divisible, remainder ${a%b()}`;
-else{let x=BigInt(a),e=BigInt(b()),n=BigInt(m()),o=1n%n;if(e<0n)throw Error("Power negative nahi");x=(x%n+n)%n;while(e){if(e&1n)o=o*x%n;x=x*x%n;e>>=1n}r=`a^b mod m = ${o}`}
+else{let x=BigInt(a),e=BigInt(b()),n=BigInt(m()),o=1n%n;if(e<0n)throw Error("The power cannot be negative");x=(x%n+n)%n;while(e){if(e&1n)o=o*x%n;x=x*x%n;e>>=1n}r=`a^b mod m = ${o}`}
 done("Number theory",`${op}: ${a}, ${$("b").value}, ${$("m").value}`,r)}
 const grid=id=>math.matrix($(id).value.trim().split("\n").map(nums));
 function matrix(){const op=$("op").value,A=grid("a");let r;
-if(A.size().length!=2)throw Error("Har row mein barabar numbers likhein");
+if(A.size().length!=2)throw Error("Each row needs the same number of values");
 if(op=="A + B")r=math.add(A,grid("b"));else if(op=="A − B")r=math.subtract(A,grid("b"));else if(op=="A × B")r=math.multiply(A,grid("b"));
 else if(op=="Transpose A")r=math.transpose(A);
-else{if(A.size()[0]!=A.size()[1])throw Error("Square matrix chahiye");if(op=="Determinant A")r=math.det(A);else{if(Math.abs(math.det(A))<1e-10)throw Error("Determinant 0: inverse nahi hai");r=math.inv(A)}}
+else{if(A.size()[0]!=A.size()[1])throw Error("A square matrix is required");if(op=="Determinant A")r=math.det(A);else{if(Math.abs(math.det(A))<1e-10)throw Error("Determinant is 0, so there is no inverse");r=math.inv(A)}}
 done("Matrix",`${op}\n${$("a").value}\n${$("b").value}`,r.toArray?r.toArray().map(x=>x.map(fmt).join("   ")).join("\n"):fmt(r))}
 function newQ(){q=GEN[$("t").value](Number($("l").value[0]));q.topic=$("t").value;q.marked=false;$("q").textContent=q[0];show("")}
 function mark(ok){if(!q.marked){q.marked=true;save("Practice",`${q.topic}: ${q[0]}`,ok?"correct":"wrong")}}
-function check(){if(!q)throw Error("Pehle New question dabaein");const x=Number(math.evaluate($("a").value||"x")),ok=Math.abs(x-q[1])<0.01;mark(ok);show(ok?"Sahi jawab ✔":"Ghalat, dobara koshish karein ya hint dekhein")}
-const hint=()=>show(q?"Hint: "+q[2]:"Pehle question lein");
+function check(){if(!q)throw Error("Click New question first");const x=Number(math.evaluate($("a").value||"x")),ok=Math.abs(x-q[1])<0.01;mark(ok);show(ok?"Correct ✔":"Not correct. Try again or view a hint")}
+const hint=()=>show(q?"Hint: "+q[2]:"Get a question first");
 function solution(){if(!q)return;mark(false);show(`${q[3]}\nAnswer: ${fmt(q[1])}`)}
-function need(){if(!db)throw Error("config.js mein Publishable Key daalein");if(!user)throw Error("Pehle Account tab se login karein")}
-async function ask(){need();const text=$("a").value.trim(),file=$("img").files[0];if(!text&&!file)throw Error("Sawal likhein ya image dein");
-let image=null;if(file){if(file.size>3e6)throw Error("Image 3 MB se choti ho");image=await new Promise(res=>{const f=new FileReader();f.onload=()=>res({mime_type:file.type,data:f.result.split(",")[1]});f.readAsDataURL(file)})}
-const msg={role:"user",text:text||"Solve the problem in this image."};show("Soch raha hai…");
+function need(){if(!db)throw Error("Add the Publishable Key to config.js");if(!user)throw Error("Please log in from the Account tab first")}
+async function ask(){need();const text=$("a").value.trim(),file=$("img").files[0];if(!text&&!file)throw Error("Type a question or add an image");
+let image=null;if(file){if(file.size>3e6)throw Error("The image must be smaller than 3 MB");image=await new Promise(res=>{const f=new FileReader();f.onload=()=>res({mime_type:file.type,data:f.result.split(",")[1]});f.readAsDataURL(file)})}
+const msg={role:"user",text:text||"Solve the problem in this image."};show("Thinking…");
 const{data,error}=await db.functions.invoke("math-ai",{body:{messages:[...chat,msg].slice(-10),image}});
 if(error){let d;try{d=(await error.context.json()).error}catch{}throw Error(d||error.message)}
-chat.push(msg,{role:"model",text:data.answer});show(chat.map(m=>(m.role=="user"?"Aap: ":"MathLab AI: ")+m.text).join("\n\n"));$("a").value="";save("AI",msg.text,data.answer)}
+chat.push(msg,{role:"model",text:data.answer});show(chat.map(m=>(m.role=="user"?"You: ":"MathLab AI: ")+m.text).join("\n\n"));$("a").value="";save("AI",msg.text,data.answer)}
 const clearChat=()=>{chat=[];show("")};
-async function auth(kind){if(!db)need();const c={email:$("e").value,password:$("p").value};const{data,error}=await db.auth[kind]({...c,options:{emailRedirectTo:location.href.split("#")[0]}});if(error)throw error;show(data.session?"Login ho gaya":"Email check karke account confirm karein")}
+async function auth(kind){if(!db)need();const c={email:$("e").value,password:$("p").value};const{data,error}=await db.auth[kind]({...c,options:{emailRedirectTo:location.href.split("#")[0]}});if(error)throw /already registered/i.test(error.message)?Error("This email is already registered. Click Log in instead."):error;show(data.session?"You are logged in":"Check your email to confirm your account")}
 const signup=()=>auth("signUp"),login=()=>auth("signInWithPassword");
 const logout=async()=>{need();await db.auth.signOut();chat=[];open_("Account")};
 async function hist(){need();const{data,error}=await db.from("history").select("*").order("created_at",{ascending:false}).limit(200);if(error)throw error;
 const p=data.filter(x=>x.module=="Practice"),by={};p.forEach(x=>{const t=x.input.split(":")[0];by[t]??=[0,0];by[t][0]+=x.result=="correct";by[t][1]++});
-show("Practice progress (last 200 records)\n"+(Object.entries(by).map(([t,[c,n]])=>`${t}: ${c}/${n} (${Math.round(c/n*100)}%)`).join("\n")||"Abhi koi attempt nahi")+"\n\n"+data.map(x=>`${new Date(x.created_at).toLocaleString()} | ${x.module}\n${x.input}\n→ ${x.result}`).join("\n\n"))}
-async function wipe(){need();if($("sure").value!="DELETE")throw Error("Box mein DELETE likhein");const{error}=await db.from("history").delete().eq("user_id",user.id);if(error)throw error;await hist()}
+show("Practice progress (last 200 records)\n"+(Object.entries(by).map(([t,[c,n]])=>`${t}: ${c}/${n} (${Math.round(c/n*100)}%)`).join("\n")||"No attempts yet")+"\n\n"+data.map(x=>`${new Date(x.created_at).toLocaleString()} | ${x.module}\n${x.input}\n→ ${x.result}`).join("\n\n"))}
+async function wipe(){need();if($("sure").value!="DELETE")throw Error("Type DELETE in the box");const{error}=await db.from("history").delete().eq("user_id",user.id);if(error)throw error;await hist()}
 const PAGES={
 Calculator:()=>inp("a","sqrt(16) + 2^3, sin(30 deg), log10(100), 15% * 200")+btn("Calculate","calc"),
 Algebra:()=>inp("a","x^2 - 5x + 6 = 0")+btn("Solve","alg")+btn("Simplify expression","simp"),
 Statistics:()=>area("a","4, 8, 15, 16, 23, 42")+btn("Analyse","stat"),
-"Number theory":()=>sel("op",["Prime check","Factors","GCD and LCM","Divisibility","Modular power"])+inp("a","a")+inp("b","b (agar zaroorat ho)")+inp("m","m (modular power)")+btn("Run","numberTool"),
-Matrix:()=>sel("op",["A + B","A − B","A × B","Determinant A","Inverse A","Transpose A"])+area("a","Matrix A: har row nayi line par\n1 2\n3 4")+area("b","Matrix B")+btn("Calculate","matrix"),
-Practice:()=>sel("t",Object.keys(GEN))+sel("l",["1 Beginner","2 Intermediate","3 Advanced"])+btn("New question","newQ")+`<p id="q"></p>`+inp("a","Aap ka jawab")+btn("Check","check")+btn("Hint","hint")+btn("Show solution","solution"),
-"AI tutor":()=>area("a","Koi bhi maths sawal poochein")+`<input id="img" type="file" accept="image/png,image/jpeg,image/webp">`+btn("Ask","ask")+btn("New chat","clearChat")+"<p>AI ghalti kar sakta hai; jawab verify karein.</p>",
-History:()=>btn("Load history and progress","hist")+inp("sure","Sab delete karne ke liye DELETE likhein")+btn("Delete history","wipe"),
+"Number theory":()=>sel("op",["Prime check","Factors","GCD and LCM","Divisibility","Modular power"])+inp("a","a")+inp("b","b (if needed)")+inp("m","m (modular power)")+btn("Run","numberTool"),
+Matrix:()=>sel("op",["A + B","A − B","A × B","Determinant A","Inverse A","Transpose A"])+area("a","Matrix A: one row per line\n1 2\n3 4")+area("b","Matrix B")+btn("Calculate","matrix"),
+Practice:()=>sel("t",Object.keys(GEN))+sel("l",["1 Beginner","2 Intermediate","3 Advanced"])+btn("New question","newQ")+`<p id="q"></p>`+inp("a","Your answer")+btn("Check","check")+btn("Hint","hint")+btn("Show solution","solution"),
+"AI tutor":()=>area("a","Ask any maths question")+`<input id="img" type="file" accept="image/png,image/jpeg,image/webp">`+btn("Ask","ask")+btn("New chat","clearChat")+"<p>AI can make mistakes. Please check important answers.</p>",
+History:()=>btn("Load history and progress","hist")+inp("sure","Type DELETE to remove all history")+btn("Delete history","wipe"),
 Account:()=>inp("e","Email")+`<input id="p" type="password" placeholder="Password (6+ characters)">`+btn("Register","signup")+btn("Log in","login")+btn("Log out","logout")};
-function open_(n){q=null;$("main").innerHTML=`<h2>${n}</h2>${PAGES[n]()}<pre id="out" aria-live="polite"></pre>`;[...$("nav").children].forEach(b=>b.className=b.textContent==n?"on":"")}
+const ABOUT={Calculator:"Arithmetic, powers, roots, trigonometry and logarithms.",Algebra:"Solve equations with working shown, or simplify expressions.",Statistics:"Summarise a data set.","Number theory":"Primes, factors, GCD, LCM and modular arithmetic.",Matrix:"Add, multiply, invert and transpose matrices.",Practice:"Choose a topic and level, then test yourself.","AI tutor":"Ask a question in your own words or attach a picture.",History:"Your saved work and practice progress.",Account:"Sign in to use the AI tutor and save your work."};
+function open_(n){q=null;$("main").innerHTML=`<h1>${n}</h1><p class="lead">${ABOUT[n]}</p><section class="card">${PAGES[n]()}</section><pre id="out" aria-live="polite"></pre>`;[...$("nav").children].forEach(b=>b.className=b.textContent==n?"on":"")}
 Object.keys(PAGES).forEach(n=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>open_(n);$("nav").append(b)});
 open_("Calculator");
 db?.auth.onAuthStateChange((_,s)=>{user=s?.user||null;$("who").textContent=user?user.email:"Not signed in"});
