@@ -23,3 +23,6 @@ Rational, exponential and logarithmic equations; symbolic integration beyond pol
 
 ## Search
 robots.txt in a GitHub Pages project folder is not read by crawlers. Submit sitemap.xml in Google Search Console. Indexing is not verified.
+
+## Matrix calculator
+Separate operations for A and B, up to 6×6 (matrix.js). Integer determinant and rank use exact arithmetic.

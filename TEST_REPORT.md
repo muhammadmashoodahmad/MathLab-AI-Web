@@ -1,6 +1,6 @@
 # Test report (simulated browser: jsdom). Run again with: cd tests && npm install && npm test
 
-60 passed, 0 failed.
+88 passed, 0 failed.
 
 | Test | Input | Expected (pattern) | Actual | Result |
 |---|---|---|---|---|
@@ -35,22 +35,12 @@
 | Number theory | a mod b / 17 / 5 /  | /= 2 / | 17 mod 5 = 2 (non-negative remainder) | PASS |
 | Number theory | a mod b / 100 / 9 /  | /= 1 / | 100 mod 9 = 1 (non-negative remainder) | PASS |
 | Number theory | Prime factorisation / 360 /  /  | /2 × 2 × 2 × 3 × 3 × 5/ | 2 × 2 × 2 × 3 × 3 × 5 | PASS |
-| Matrix | A + B / 1 2;3 4 / 5 6;7 8 | /6 +8 ; 10 +12/ | 6   8 ; 10   12 | PASS |
-| Matrix | A − B / 1 2;3 4 / 5 6;7 8 | /-4 +-4/ | -4   -4 ; -4   -4 | PASS |
-| Matrix | A × B / 1 2;3 4 / 5 6;7 8 | /19 +22 ; 43 +50/ | 19   22 ; 43   50 | PASS |
-| Matrix | Determinant A / 4 7;2 6 /  | /^10/ | 10 | PASS |
-| Matrix | Inverse A / 4 7;2 6 /  | /0.6 +-0.7 ; -0.2 +0.4/ | 0.6   -0.7 ; -0.2   0.4 | PASS |
-| Matrix | Transpose A / 1 2 3;4 5 6 /  | /1 +4 ; 2 +5 ; 3 +6/ | 1   4 ; 2   5 ; 3   6 | PASS |
-| Matrix | Inverse A / 1 2;2 4 /  | /Error/ | Error: The matrix is singular or too close to singular to invert reliably | PASS |
 | Calculus | Derivative / x^3 /  /  | /3 * x ^ 2/ | 1. Power rule: d/dx [x ^ 3] = 3 * x ^ 2 ;  ; f'(x) = 3 * x ^ 2 | PASS |
 | Calculus | Definite integral / x^2 / 0 / 3 | /≈ 9 / | Integral ≈ 9 ; Simpson's rule, estimated error 2.4e-16 (numerical, not exact) | PASS |
 | Calculus | Indefinite integral (polynomials) / 2x /  /  | /x^2/ | ∫ f(x) dx = (1/1)*x^2 + C | PASS |
 | Calculus | Limit and continuity / sin(x)/x / 0 /  | /≈ 1 .*not continuous/ | Limit ≈ 1 (numerical estimate) ; f is not continuous at this point | PASS |
 | Calculus | Limit and continuity / 1/x / 0 /  | /No finite/ | No finite two-sided limit found (numerical estimate) | PASS |
 | Calculus | Definite integral / 1/x / -1 / 1 | /Error/ | Error: The function is not finite on this interval | PASS |
-| Small determinant inverts | Inverse A / 0.000001 0;0 0.000001 /  | /1000000 +0 ; 0 +1000000\|1e.6/ | 1e+6   0 ; 0   1e+6 | PASS |
-| Near singular refused | Inverse A / 1 1;1 1.000000000000001 /  | /singular/ | Error: The matrix is singular or too close to singular to invert reliably | PASS |
-| Large entries | Inverse A / 100000000 0;0 4 /  | /0.25/ | 1e-8   0 ; 0   0.25 | PASS |
 | LCM beyond safe integer | GCD and LCM / 9007199254740991 / 9007199254740990 /  | /81129638414606654674191240921090/ | GCD: 1 ; LCM: 81129638414606654674191240921090 | PASS |
 | System ignores pi | x+y=pi; x-y=0 | /x = 1.5707963/ | Gauss–Jordan elimination: ; x = 1.57079632679 ; y = 1.57079632679 | PASS |
 | Irrational roots marked approximate | x^2-2=0 | /≈ 1.414/ | Standard form: coefficients of powers 0 to 2: -2, 0, 1 ; Discriminant b² − 4ac = 8 ; Appro | PASS |
@@ -58,6 +48,44 @@
 | Chain rule | Derivative / sin(x^2) /  /  | /Chain rule/ | 1. Power rule: d/dx [x ^ 2] = 2 * x ; 2. Chain rule with sin: d/dx [sin(x ^ 2)] = 2 * x *  | PASS |
 | Off-grid singularity | Definite integral / 1/(x-0.3) / 0 / 1 | /Error/ | Error: The function is not finite on this interval | PASS |
 | Huge value refused | 1e200, 2 | /not supported/ | Error: Values beyond ±1e150 are not supported | PASS |
+| Matrix add | A , B | /6 +8n10 +12/ | 6   8 ; 10   12 | PASS |
+| Matrix sub | A , B | /-4 +-4/ | -4   -4 ; -4   -4 | PASS |
+| Matrix mul | A , B | /19 +22n43 +50/ | 19   22 ; 43   50 | PASS |
+| Matrix mul | B , A | /23 +34n31 +46/ | 23   34 ; 31   46 | PASS |
+| Matrix mul | R , T | /22 +28n49 +64/ | 22   28 ; 49   64 | PASS |
+| Matrix mul | T , R | /9 +12 +15/ | 9   12   15 ; 19   26   33 ; 29   40   51 | PASS |
+| Matrix mul | R , R | /Cannot multiply/ | Error: Cannot multiply 2×3 by 2×3: columns of the first must equal rows of the second | PASS |
+| Matrix add | R , T | /same size/ | Error: A (2×3) and B (3×2) must have the same size | PASS |
+| Matrix transpose | A | /1 +3n2 +4/ | 1   3 ; 2   4 | PASS |
+| Matrix transpose | B | /5 +7n6 +8/ | 5   7 ; 6   8 | PASS |
+| Matrix transpose | R | /1 +4n2 +5n3 +6/ | 1   4 ; 2   5 ; 3   6 | PASS |
+| Matrix det | A | /= -2 / | ad − bc = (1)(4) − (2)(3) ; Determinant = -2 (exact) | PASS |
+| Matrix det | B | /= -2 / | ad − bc = (5)(8) − (6)(7) ; Determinant = -2 (exact) | PASS |
+| Matrix det | C | /= 18 / | Row reduction to triangular form ; Determinant = 18 (exact) | PASS |
+| Matrix det | S | /= 0 / | ad − bc = (1)(4) − (2)(2) ; Determinant = 0 (exact) | PASS |
+| Matrix det | D | /= 2.75/ | ad − bc = (0.5)(1.5) − (-1)(2) ; Determinant = 2.75 (approximate) | PASS |
+| Matrix det | R | /square/ | Error: A square matrix is required (this one is 2×3) | PASS |
+| Matrix inverse | A | /-2 +1n1.5 +-0.5/ | -2   1 ; 1.5   -0.5 | PASS |
+| Matrix inverse | B | /-4 +3n3.5 +-2.5/ | -4   3 ; 3.5   -2.5 | PASS |
+| Matrix inverse | S | /singular/ | Error: The matrix is singular or too close to singular to invert reliably | PASS |
+| Matrix inverse | Z | /singular/ | Error: The matrix is singular or too close to singular to invert reliably | PASS |
+| Matrix inverse | I | /^1 +0n0 +1/ | 1   0 ; 0   1 | PASS |
+| Matrix trace | A | /= 5$/ | Trace = 1 + 4 = 5 | PASS |
+| Matrix trace | B | /= 13$/ | Trace = 5 + 8 = 13 | PASS |
+| Matrix rank | A | /= 2 / | Rank = 2 (non-zero rows after row reduction) | PASS |
+| Matrix rank | S | /= 1 / | Rank = 1 (non-zero rows after row reduction) | PASS |
+| Matrix rank | R | /= 2 / | Rank = 2 (non-zero rows after row reduction) | PASS |
+| Matrix rank | Z | /= 0 / | Rank = 0 (non-zero rows after row reduction) | PASS |
+| Matrix scalar | A k=3 | /3 +6n9 +12/ | 3   6 ; 9   12 | PASS |
+| Matrix power | A k=2 | /7 +10n15 +22/ | 7   10 ; 15   22 | PASS |
+| Matrix power | A | /^1 +0n0 +1/ | 1   0 ; 0   1 | PASS |
+| Matrix power | A k=-1 | /-2 +1/ | -2   1 ; 1.5   -0.5 | PASS |
+| Matrix power | A k=1.5 | /whole number/ | Error: The power must be a whole number from -10 to 10 | PASS |
+| Matrix identity | C | /^1 +0 +0/ | 1   0   0 ; 0   1   0 ; 0   0   1 | PASS |
+| Matrix zero | R | /^0 +0 +0/ | 0   0   0 ; 0   0   0 | PASS |
+| Matrix dims | R | /2×3/ | 2×3 (2 rows, 3 columns) | PASS |
+| Matrix equal | A , A | /are equal/ | A and B are equal | PASS |
+| Matrix equal | A , B | /not equal/ | A and B are not equal | PASS |
 | New question clears answer | practice |  |  | PASS |
 | Show solution does not score | practice | false | false | PASS |
 | No score after solution | practice | false | false | PASS |

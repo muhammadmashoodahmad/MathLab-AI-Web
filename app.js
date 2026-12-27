@@ -24,16 +24,6 @@ else if(op=="GCD and LCM"){const g=gcd(a,b());r=`GCD: ${g}\nLCM: ${g?String(BigI
 else if(op=="Divisibility")r=a%b()==0?"Divisible":`Not divisible, remainder ${a%b()}`;
 else{let x=BigInt(a),e=BigInt(b()),n=BigInt(m()),o=1n%n;if(e<0n)throw Error("The power cannot be negative");x=(x%n+n)%n;while(e){if(e&1n)o=o*x%n;x=x*x%n;e>>=1n}r=`a^b mod m = ${o}`}
 done("Number theory",`${op}: ${a}, ${$("b").value}, ${$("m").value}`,r)}
-const grid=id=>{const n=id.toUpperCase(),s=$(id).value.trim();if(!s)throw Error("Enter matrix "+n);const r=s.split("\n").map(nums);if(r.some(x=>x.length!=r[0].length))throw Error("Matrix "+n+": every row needs the same number of values");return math.matrix(r)};
-function matrix(){const op=$("op").value,A=grid("a");let r;
-if(A.size().length!=2)throw Error("Each row needs the same number of values");
-if((op=="A + B"||op=="A − B")&&String(A.size())!=String(grid("b").size()))throw Error("A and B must have the same size");
-if(op=="A + B")r=math.add(A,grid("b"));else if(op=="A − B")r=math.subtract(A,grid("b"));else if(op=="A × B")r=math.multiply(A,grid("b"));
-else if(op=="Zero matrix (size of A)")r=math.zeros(A.size());
-else if(op=="Identity (rows of A)")r=math.identity(A.size()[0]);
-else if(op=="Transpose A")r=math.transpose(A);
-else{if(A.size()[0]!=A.size()[1])throw Error("A square matrix is required");if(op=="Determinant A")r=math.det(A);else{r=math.matrix(inverse(A.toArray()))}}
-done("Matrix",`${op}\n${$("a").value}\n${$("b").value}`,r.toArray?r.toArray().map(x=>x.map(fmt).join("   ")).join("\n"):fmt(r))}
 function newQ(){q=GEN[$("t").value](Number($("l").value[0]));q.topic=$("t").value;q.marked=false;q.shown=false;if($("a"))$("a").value="";$("q").textContent=q[0];show("")}
 const score=[0,0];
 function mark(ok){if(!q.marked){q.marked=true;score[0]+=ok;score[1]++;save("Practice",`${q.topic}: ${q[0]}`,ok?"correct":"wrong")}}
@@ -60,7 +50,6 @@ Calculator:()=>inp("a","e.g. sqrt(16) + 2^3, sin(30 deg), ln(5), log10(100)")+bt
 Algebra:()=>inp("a","x^2 - 5x + 6 = 0")+btn("Solve","alg")+btn("Simplify expression","simp"),
 Statistics:()=>area("a","4, 8, 15, 16, 23, 42")+btn("Analyse","stat"),
 "Number theory":()=>sel("op",["Prime check","Factors","GCD and LCM","Divisibility","Prime factorisation","a mod b","Modular power"])+inp("a","a")+inp("b","b (if needed)")+inp("m","m (modular power)")+btn("Run","numberTool"),
-Matrix:()=>sel("op",["A + B","A − B","A × B","Determinant A","Inverse A","Transpose A","Identity (rows of A)","Zero matrix (size of A)"])+area("a","Matrix A: one row per line\n1 2\n3 4")+area("b","Matrix B")+btn("Calculate","matrix"),
 Practice:()=>sel("t",Object.keys(GEN))+sel("l",["1 Beginner","2 Intermediate","3 Advanced"])+btn("New question","newQ")+`<p id="q"></p>`+inp("a","Your answer")+btn("Check","check")+btn("Hint","hint")+btn("Show solution","solution"),
 "AI tutor":()=>area("a","Ask any maths question")+`<input id="img" type="file" accept="image/png,image/jpeg,image/webp">`+btn("Ask","ask")+btn("New chat","clearChat")+"<p>AI can make mistakes. Please check important answers.</p>",
 History:()=>btn("Load history and progress","hist")+inp("sure","Type DELETE to remove all history")+btn("Delete history","wipe"),
