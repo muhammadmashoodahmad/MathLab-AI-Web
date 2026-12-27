@@ -11,3 +11,6 @@
 
 ## Audit and fixes (27 Dec 2026)
 Fixed: division by zero shown as Infinity/NaN, ln not recognised, empty inputs treated as zero, matrices of different sizes added silently, unclear error messages, double submissions, silent history save failures. Added: Enter key, input labels, session score, more practice variety.
+
+## Update
+This round added calculus, linear systems, inequalities and AI rate limiting. Not supported: rational, exponential and logarithmic equations, symbolic integration beyond polynomials, password reset.

@@ -20,3 +20,6 @@ Practice questions are generated from templates. Only polynomial equations are s
 
 ## Interface 2.0
 ui.js adds the landing page, dashboard, navigation, search, theme switch, progress, settings and help.
+
+## Update
+Added a calculus workspace, stronger algebra solver, practice scoring fixes and a 20 per hour AI limit (run supabase/ai_limit.sql after schema.sql). Test results: TEST_REPORT.md.
