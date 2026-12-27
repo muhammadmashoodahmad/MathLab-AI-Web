@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://muhammadmashoodahmad.github.io/MathLab-AI-Web/sitemap.xml

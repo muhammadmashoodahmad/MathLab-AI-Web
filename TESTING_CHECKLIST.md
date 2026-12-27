@@ -9,3 +9,7 @@
 - [ ] Log out, log in again, wrong password
 - [ ] AI follow-up question and image
 - [ ] History shows, progress updates, delete works
+
+## Interface 2.0
+- [x] Every route renders and matrix, statistics and calculator work in jsdom
+- [ ] Visual check on desktop, tablet and phone; contrast and screen reader check

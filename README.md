@@ -17,3 +17,6 @@ Free tiers have usage limits. Do not send private information to the AI tutor.
 
 ## Known limitations
 Practice questions are generated from templates. Only polynomial equations are solved. No password reset or per-user AI rate limit. Fractional powers of negative numbers return the complex principal root. Email confirmation is switched off.
+
+## Interface 2.0
+ui.js adds the landing page, dashboard, navigation, search, theme switch, progress, settings and help.
