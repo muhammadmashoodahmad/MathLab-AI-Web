@@ -1,11 +1,11 @@
 # Testing checklist
-- [ ] sin(30 deg) = 0.5; sqrt(16)+2^3 = 12
-- [ ] x^2-5x+6=0 gives 3, 2; x^2+1=0 gives complex roots
-- [ ] Statistics of 2 4 4 6: mean 4, median 4, mode 4
-- [ ] GCD/LCM of 12, 18 = 6, 36
-- [ ] Inverse of rows "1 2" and "2 4" shows an error; determinant of "1 2"/"3 4" = -2
-- [ ] Practice: all topics and levels; check, hint, solution
-- [ ] Register, confirm email, log in, log out
-- [ ] AI: question, follow-up, image
-- [ ] History and progress appear; a second account cannot see them
-- [ ] Phone screen and dark mode
+## Tested on 27 Dec 2026
+- [x] Module logic in a simulated browser (jsdom): calculator, algebra, statistics, number theory, matrix and practice, including empty and invalid input
+- [x] Database: a different user ID sees 0 history rows (Row Level Security)
+- [x] Live database holds a confirmed account and saved calculator, algebra and AI records
+## Still to test by hand
+- [ ] Every page on a real phone and laptop, light and dark mode
+- [ ] Keyboard only: Tab and Enter
+- [ ] Log out, log in again, wrong password
+- [ ] AI follow-up question and image
+- [ ] History shows, progress updates, delete works

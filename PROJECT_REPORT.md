@@ -8,3 +8,6 @@
 **My testing and improvements:** (fill in after running TESTING_CHECKLIST.md)
 **Limitations:** practice questions come from templates; only selected topics have step-by-step tools; degree 3+ roots are approximate and repeated roots less precise; AI answers can be wrong; no per-user AI rate limit; no password reset screen.
 **Future work:** graphs, password reset, rate limiting, more question types.
+
+## Audit and fixes (27 Dec 2026)
+Fixed: division by zero shown as Infinity/NaN, ln not recognised, empty inputs treated as zero, matrices of different sizes added silently, unclear error messages, double submissions, silent history save failures. Added: Enter key, input labels, session score, more practice variety.
